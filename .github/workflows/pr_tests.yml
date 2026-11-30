@@ -144,7 +144,7 @@ jobs:
           cat > ../packages.yml <<'YAML'
           packages:
             - git: https://github.com/snowplow/dbt-snowplow-utils.git
-              revision: 751beae95342b080c2a2a173352246c9cf3ba25b
+              revision: 0e3d971e62f39592c33e2baa3e0d1b9628e33027
           YAML
 
       # Install latest patch version. Upgrade if cache contains old patch version.
