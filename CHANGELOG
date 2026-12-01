@@ -1,3 +1,13 @@
+snowplow-media-player 1.1.0 (2026-12-01)
+---------------------------------------
+## Summary
+The base events model now filters wide events tables when it reads them. It selects the v1 names in `snowplow__media_event_names` and all events from the v2 vendor `com.snowplowanalytics.snowplow.media`. This reduces the rows entering the session join and deduplication when media events are a small share of the input. Names and vendors match case-insensitively, and an empty name list includes every event.
+
+On BigQuery, Snowflake, Databricks and Spark, when copies of an `event_id` have different event types, the earliest qualifying copy is eligible for the model. PostgreSQL and Redshift apply the event filter after choosing the original winning copy and counting all duplicates.
+
+## Upgrading
+Update the package version in `packages.yml` and run `dbt deps`. This release requires `snowplow_utils` `>=1.1.0, <2.0.0`. If your project overrides `base_create_snowplow_events_this_run`, update the override to accept and apply the new `event_filter` argument. You can continue with your next incremental run.
+
 snowplow-media-player 1.0.2 (2026-08-27)
 ---------------------------------------
 ## Summary
