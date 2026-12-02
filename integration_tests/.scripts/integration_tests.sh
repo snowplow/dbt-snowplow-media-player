@@ -45,27 +45,30 @@ for db in ${DATABASES[@]}; do
 
   eval "dbt run --target $db --vars '{snowplow__enable_youtube: false, snowplow__enable_whatwg_media: false, snowplow__enable_whatwg_video: false, snowplow__enable_media_player_v1: false}'" || exit 1;
 
-  echo "Snowplow media player integration tests: Execute models - run 1/6"
+  # The second pass selects the Iglu Central v2 list, keeping the mixed-case v1 config, and must give the same results.
+  for v2_vars in "snowplow__media_v2_event_names: null" "snowplow__media_v2_event_names: iglu_central"; do
+    echo "Snowplow media player integration tests: Execute models - run 1/6"
 
-  eval "dbt run --target $db --full-refresh --vars '{snowplow__allow_refresh: true}'" || exit 1;
+    eval "dbt run --target $db --full-refresh --vars '{snowplow__allow_refresh: true, $v2_vars}'" || exit 1;
 
-  for i in {2..3}
-  do
-    echo "Snowplow media player integration tests: Execute models - run $i/6"
+    for i in {2..3}
+    do
+      echo "Snowplow media player integration tests: Execute models - run $i/6"
 
-    eval "dbt run --target $db" || exit 1;
+      eval "dbt run --target $db --vars '{$v2_vars}'" || exit 1;
+    done
+
+    for i in {4..6}
+    do
+      echo "Snowplow media player integration tests: Execute models - run $i/6"
+
+      eval "dbt run --target $db --vars '{snowplow__backfill_limit_days: 300, $v2_vars}'" || exit 1;
+    done
+
+    echo "Snowplow media player integration tests: Test models"
+
+    eval "dbt test --target $db --vars '{$v2_vars}'" || exit 1;
   done
-
-  for i in {4..6}
-  do
-    echo "Snowplow media player integration tests: Execute models - run $i/6"
-
-    eval "dbt run --target $db --vars '{snowplow__backfill_limit_days: 300}'" || exit 1;
-  done
-
-  echo "Snowplow media player integration tests: Test models"
-
-  eval "dbt test --target $db" || exit 1;
 
   echo "Snowplow media player integration tests: Testing ad views passthrough - mixed configuration"
   eval "dbt run --select +snowplow_media_player_media_ad_views_this_run --target $db --full-refresh --vars '{

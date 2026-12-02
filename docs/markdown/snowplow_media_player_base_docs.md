@@ -22,6 +22,12 @@ This table contains the lower and upper timestamp limits for the given run of th
 
 For any given run, this table contains all required events to be consumed by subsequent nodes in the Snowplow dbt media package. This is a cleaned, deduped dataset, containing all columns from the raw events table as well as having the `page_view_id` joined in from the page view context, and all of the fields parsed from the various media contexts.
 
+By default, the scan includes the names in `snowplow__media_event_names` and all events from the `com.snowplowanalytics.snowplow.media` vendor. Matching is case-insensitive.
+
+For tables partitioned by `event_name`, set `snowplow__media_v2_event_names: iglu_central` to filter on the v2 media event names shipped with this package. This lets the warehouse prune other event-name partitions. Both name lists match case-insensitively, and v2 events must also match the media vendor.
+
+You can supply your own list of v2 event names. Leave the setting unset to pick up new media-vendor events automatically. An empty v2 list selects only v1 names. An empty `snowplow__media_event_names` disables the filter entirely.
+
 **Note: This table should be used as the input to any custom modules that require event level data, rather than selecting straight from `atomic.events`**
 
 {% enddocs %}
