@@ -22,6 +22,7 @@ The latest version of the snowplow-media-player package supports BigQuery, Datab
 - A dataset of media-player events must be available in the database. You can collect media events using our plugins for the JavaScript tracker or using the iOS and Android trackers: [Media plugin][media-plugin], [HTML5 media player plugin][media-tracking], [YouTube plugin][youtube-tracking], [Vimeo plugin][vimeo-tracking] or the [iOS and Android media APIs][mobile-tracking]
 - Have the [`webPage` context][webpage-context] enabled on Web or the [screen context][screen-context] on mobile (default).
 - Enabled session tracking on the tracker (default).
+- dbt Core 1.10.6+ or dbt v2 (Fusion) on Snowflake, BigQuery, Amazon Redshift, and Databricks Unity Catalog (Redshift on dbt Core 1.x requires `dbt-redshift >=1.10.0`; PostgreSQL, Spark, and Databricks legacy Hive Metastore deployments should continue using dbt Core 1.x).
 
 The model is compatible with all versions of our media tracking APIs. These have evolved over time and may track the media events using two sets of event and contexts schemas:
 
