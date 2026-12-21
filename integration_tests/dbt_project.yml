@@ -57,6 +57,7 @@ vars:
     snowplow__events_table: 'snowplow_media_player_events_stg'
     snowplow__start_date: '2022-01-17'
     snowplow__atomic_schema: '{{ target.schema }}_snplw_media_player_int_tests'
+    snowplow__databricks_catalog: "{{ env_var('DATABRICKS_TEST_CATALOG', '') | trim or 'hive_metastore' }}"
 
     # Variables - Operation and logic
     snowplow__backfill_limit_days: 30
@@ -138,6 +139,16 @@ seeds:
           derived_tstamp: timestamp
           true_tstamp: timestamp
           load_tstamp: timestamp
+          contexts_nl_basjes_yauaa_context_1_0_0: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
+          contexts_org_whatwg_media_element_1_0_0: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
+          sf_contexts_org_whatwg_media_element_1_0_0: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
+          contexts_com_youtube_youtube_1_0_0: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
+          sf_contexts_com_youtube_youtube_1_0_0: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
+          contexts_com_snowplowanalytics_snowplow_client_session_1_0_2: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
+          contexts_com_snowplowanalytics_snowplow_media_session_1_0_0: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
+          sf_contexts_com_snowplowanalytics_snowplow_client_session_1_0_2: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
+          sf_contexts_com_snowplowanalytics_snowplow_media_session_1_0_0: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
+          contexts_com_snowplowanalytics_snowplow_ua_parser_context_1_0_0: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
 
       com_snowplowanalytics_snowplow_media_player_1:
         +enabled: '{{ (target.type in ["redshift", "postgres"]) | as_bool() }}'
@@ -189,6 +200,7 @@ seeds:
         +column_types:
           root_tstamp: timestamp
           default_playback_rate: "{{ 'float64' if target.type in ['bigquery'] else 'float' }}"
+          buffered: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
 
       org_whatwg_video_element_1:
         +enabled: '{{ (target.type in ["redshift", "postgres"]) | as_bool() }}'

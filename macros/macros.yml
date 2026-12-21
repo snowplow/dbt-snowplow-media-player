@@ -26,7 +26,7 @@ macros:
         type: string
         description: List of dictionaries describing the field names and data types. Use keys `field` and `dtype`, e.g. `[{'field':'playbackRate', 'dtype':'number'}]`
       - name: enabled
-        type: boolean
+        type: bool
         description: Whether context is enabled, if not the macro casts the fields as nulls
       - name: context
         type: string
@@ -78,14 +78,14 @@ macros:
     description: '{{ doc("macro_event_name_filter") }}'
     arguments:
       - name: event_names
-        type: list
+        type: list[string]
         description: List of event_name values to filter by
 
   - name: get_percentage_boundaries
     description: '{{ doc("macro_get_percentage_boundaries") }}'
     arguments:
       - name: tracked_boundaries
-        type: list
+        type: list[integer]
         description: Percentage boundaries set in the tracker
 
   - name: session_identifiers
